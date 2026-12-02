@@ -153,10 +153,12 @@ with col_input:
         shot_clicked = st.button("اقرأ الصورة وحلّلها", type="primary", key="shot_button")
         st.caption("الصورة تنرسل للذكاء الاصطناعي عشان يقرأ النص اللي فيها.")
 
-    with tab_qr:
-        use_camera = st.toggle("صوّر بالكاميرا بدل رفع صورة")
+        with tab_qr:
+            use_camera = st.toggle("صوّر بالكاميرا بدل رفع صورة", key="use_camera")
         if use_camera:
-            qr_image = st.camera_input("وجّه الكاميرا على الكود")
+            st.caption("وجّه الكاميرا على الكود، واضغط Take Photo، وبعدها افحص الكود.")
+            with st.container(key="camera"):
+                qr_image = st.camera_input("الكاميرا", label_visibility="collapsed")
         else:
             qr_image = st.file_uploader("ارفع صورة فيها كود QR", type=["png", "jpg", "jpeg"], key="qr_file")
             if qr_image is not None:

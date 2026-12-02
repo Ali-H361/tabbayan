@@ -394,3 +394,34 @@ mark {
         width: calc(50% - 8px) !important;
     }
 }
+
+/* الكاميرا: اتجاهها من اليسار لليمين عشان أزرارها ما تتلخبط */
+.st-key-camera,
+.st-key-camera * {
+    direction: ltr !important;
+    text-align: center !important;
+}
+
+.st-key-camera [data-testid="stCameraInput"] {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.st-key-camera video,
+.st-key-camera img {
+    width: 100% !important;
+    border-radius: 12px;
+}
+
+.st-key-camera button {
+    width: 100% !important;
+    border-radius: 0 0 12px 12px !important;
+}
+
+/* زر التبديل: الدائرة والكلام جنب بعض */
+.st-key-use_camera label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
