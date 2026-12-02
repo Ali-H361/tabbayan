@@ -141,9 +141,10 @@ with col_input:
         clicked = st.button("حلّل الرسالة", type="primary") or st.session_state.pop("run", False)
 
         st.caption("أو جرّب مثال جاهز:")
-        sample_cols = st.columns(len(SAMPLES))
-        for col, (name, text) in zip(sample_cols, SAMPLES.items()):
-            col.button(name, on_click=use_sample, args=(text,))
+        with st.container(key="samples"):
+            sample_cols = st.columns(len(SAMPLES))
+            for col, (name, text) in zip(sample_cols, SAMPLES.items()):
+                col.button(name, on_click=use_sample, args=(text,))
 
     with tab_shot:
         shot = st.file_uploader("ارفع لقطة شاشة للرسالة", type=["png", "jpg", "jpeg", "webp"], key="shot_file")
@@ -229,6 +230,7 @@ with col_result:
                 warning_text = share_text(score, label, result)
                 st.code(warning_text, language=None)
                 st.link_button("أرسل التحذير بواتساب", "https://wa.me/?text=" + quote(warning_text))
+
 
 steps_html = '<div class="section-title">كيف تستخدمه</div><div class="grid">'
 number = 1

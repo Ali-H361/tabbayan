@@ -364,6 +364,7 @@ mark {
     text-decoration: none;
 }
 
+/* اسم المطور */
 .author {
     margin-top: 10px;
     color: var(--ink);
@@ -372,4 +373,24 @@ mark {
 
 .author span {
     color: var(--accent);
+}
+
+/* أزرار الأمثلة: نفس العرض */
+.st-key-samples button {
+    width: 100% !important;
+}
+
+/* في الجوال: شبكة 2×2 بدل ما تنزل تحت بعض */
+@media (max-width: 640px) {
+    .st-key-samples [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .st-key-samples [data-testid="stColumn"],
+    .st-key-samples [data-testid="column"] {
+        flex: 1 1 calc(50% - 8px) !important;
+        min-width: calc(50% - 8px) !important;
+        width: calc(50% - 8px) !important;
+    }
 }
